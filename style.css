@@ -1,0 +1,271 @@
+/* Палитра и типографика взяты из приложения — те же токены, что в Palette.swift */
+
+:root {
+  --bg: #14120F;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #F2EDE4;
+  --text-78: rgba(242, 237, 228, 0.78);
+  --text-62: rgba(242, 237, 228, 0.62);
+  --text-45: rgba(242, 237, 228, 0.45);
+  --accent: #E5A84B;
+  --accent-light: #F2C57C;
+  --on-accent: #1A1510;
+
+  --period: #C65959;
+  --follicular: #3BAA73;
+  --ovulation: #DAB249;
+  --luteal: #8976CD;
+  --pms: #AE60A0;
+
+  --serif: "New York", ui-serif, Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Знак: пять столбцов цветами фаз, как в приложении */
+.mark {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 64px;
+}
+.mark span {
+  width: 9px;
+  border-radius: 3px;
+  display: block;
+}
+.mark span:nth-child(1) { height: 26px; background: var(--period); }
+.mark span:nth-child(2) { height: 40px; background: var(--follicular); }
+.mark span:nth-child(3) { height: 64px; background: var(--ovulation); box-shadow: 0 0 18px var(--ovulation); }
+.mark span:nth-child(4) { height: 44px; background: var(--luteal); }
+.mark span:nth-child(5) { height: 30px; background: var(--pms); }
+
+/* Шапка */
+header {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+}
+header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+}
+.brand .mark { height: 28px; }
+.brand .mark span { width: 4px; }
+.brand .mark span:nth-child(1) { height: 11px; }
+.brand .mark span:nth-child(2) { height: 17px; }
+.brand .mark span:nth-child(3) { height: 28px; box-shadow: 0 0 8px var(--ovulation); }
+.brand .mark span:nth-child(4) { height: 19px; }
+.brand .mark span:nth-child(5) { height: 13px; }
+.brand b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 24px;
+}
+nav a {
+  color: var(--text-62);
+  text-decoration: none;
+  font-size: 15px;
+  margin-left: 22px;
+}
+nav a:hover { color: var(--text); }
+
+/* Первый экран */
+.hero {
+  padding: 90px 0 70px;
+  background: radial-gradient(120% 80% at 50% 0%, #241C10, var(--bg) 62%);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(38px, 6vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  margin: 28px 0 18px;
+  max-width: 16ch;
+}
+.hero p.lead {
+  font-size: 19px;
+  color: var(--text-62);
+  max-width: 54ch;
+  margin-bottom: 32px;
+}
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-45);
+  margin-top: 22px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 15px 28px;
+  border-radius: 14px;
+  text-decoration: none;
+}
+.btn:hover { background: var(--accent-light); }
+.btn.ghost {
+  background: transparent;
+  color: var(--accent-light);
+  border: 1.5px solid rgba(242, 197, 124, 0.55);
+}
+.btn.ghost:hover { background: rgba(229, 168, 75, 0.1); }
+.btn-note {
+  font-size: 14px;
+  color: var(--text-45);
+  margin-top: 12px;
+}
+
+/* Секции */
+section { padding: 72px 0; }
+section h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(28px, 4vw, 38px);
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+section > .wrap > p {
+  color: var(--text-62);
+  max-width: 62ch;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 34px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+.card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.card p {
+  font-size: 15px;
+  color: var(--text-62);
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 9px;
+  vertical-align: 1px;
+}
+
+/* Скриншоты */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 26px;
+  margin-top: 40px;
+}
+.shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+}
+.shot figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--text-45);
+  text-align: center;
+}
+
+/* Обещания */
+.promises { list-style: none; margin-top: 30px; }
+.promises li {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.promises li:last-child { border-bottom: none; }
+.promises b { font-weight: 600; }
+.promises span.text { color: var(--text-78); }
+
+/* Текстовые страницы */
+.doc { padding: 64px 0 90px; max-width: 720px; }
+.doc h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 40px;
+  letter-spacing: -0.025em;
+  margin-bottom: 10px;
+}
+.doc .updated { color: var(--text-45); font-size: 15px; margin-bottom: 34px; }
+.doc h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 25px;
+  margin: 38px 0 12px;
+}
+.doc p, .doc li { color: var(--text-78); margin-bottom: 12px; }
+.doc ul { padding-left: 22px; }
+.doc a { color: var(--accent); }
+
+/* Подвал */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0 60px;
+  color: var(--text-45);
+  font-size: 14px;
+}
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: space-between;
+}
+footer a { color: var(--text-62); text-decoration: none; margin-right: 20px; }
+footer a:hover { color: var(--text); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .hero { padding: 60px 0 50px; }
+  section { padding: 54px 0; }
+  nav a { margin-left: 14px; font-size: 14px; }
+}
